@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Trust Analysis</title>
+    <link rel="stylesheet" href="result.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>AI Smart Search</h2>
+            <div>
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="results.html">Search</a>
+                <a href="verify.html">Verification</a>
+                <a href="assistant.html">AI Assistant</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Website Search Results</h1>
+            <p>Website information, security and risk analysis.</p>
+        </div>
+
+        <section class="verify-box">
+            <h2>Verify Website URL</h2>
+            <p>Enter the exact website URL for detailed verification.</p>
+
+            <form class="url-form" id="verifyForm">
+                <input type="text" id="websiteURL" placeholder="https://example.com" required>
+                <button type="submit" id="verifyButton">Verify Now</button>
+            </form>
+
+            <p id="verifyStatus" aria-live="polite"></p>
+
+            <section class="record">
+                <h2>Matching Websites</h2>
+                <p id="searchStatus">Searching websites...</p>
+                <div id="websiteResults"></div>
+            </section>
+
+            <div class="notice">
+                Results are based on available technical checks and connected APIs.
+                Missing information is not treated as verified.
+            </div>
+        </section>
+
+        <section class="search-info">
+            <h3>Search Information</h3>
+            <p>Website Name: <strong id="searchedName">Not available</strong></p>
+        </section>
+
+        <div class="card-grid">
+            <div class="card">
+                <span class="demo-label">TECHNICAL INDICATOR</span>
+                <h3>Trust Indicator</h3>
+                <div class="score trust" id="trustScore">--</div>
+                <p>Calculated from technical risk score.</p>
+            </div>
+
+            <div class="card">
+                <span class="demo-label">BACKEND RESULT</span>
+                <h3>Risk Score</h3>
+                <div class="score risk" id="riskScore">--</div>
+                <p id="riskLevel">Awaiting verification</p>
+            </div>
+        </div>
+
+        <section class="record">
+            <h2>Website Record</h2>
+            <div class="record-row"><span>Website Name</span><span id="recordName">Not available</span></div>
+            <div class="record-row"><span>Website URL</span><span id="recordURL">Not checked</span></div>
+            <div class="record-row"><span>Domain Information</span><span id="domainInfo">Not checked</span></div>
+            <div class="record-row"><span>Domain Registration</span><span id="domainRegistration">Not checked</span>
+            </div>
+            <div class="record-row"><span>SSL Certificate</span><span id="sslRecord">Not checked</span></div>
+            <div class="record-row"><span>Public Reviews</span><span id="publicReviews">No review API connected</span>
+            </div>
+            <div class="record-row"><span>HTTP Response</span><span id="httpStatus">Not checked</span></div>
+            <div class="record-row"><span>Verification Status</span><span id="verificationStatus">Pending</span></div>
+        </section>
+
+        <section class="record">
+            <h2>Domain Registration Details</h2>
+            <div class="record-row"><span>Registrar</span><span id="registrar">Not available</span></div>
+            <div class="record-row"><span>Domain Age</span><span id="domainAge">Not available</span></div>
+            <div class="record-row"><span>Creation Date</span><span id="creationDate">Not available</span></div>
+            <div class="record-row"><span>Expiration Date</span><span id="expirationDate">Not available</span></div>
+            <div class="record-row"><span>Nameservers</span><span id="nameservers">Not available</span></div>
+        </section>
+
+        <section class="record">
+            <h2>Security Analysis</h2>
+            <div class="record-row"><span>HTTPS Enabled</span><span id="httpsStatus">Not checked</span></div>
+            <div class="record-row"><span>SSL Validation</span><span id="sslStatus">Not checked</span></div>
+            <div class="record-row"><span>Website Reputation</span><span id="reputationStatus">Not checked</span></div>
+            <div class="record-row"><span>Malware Detection</span><span id="malwareStatus">Not checked</span></div>
+            <div class="record-row"><span>Phishing Detection</span><span id="phishingStatus">Not checked</span></div>
+            <div class="record-row"><span>Security Status</span><span id="securityStatus">Pending verification</span>
+            </div>
+
+            <h3>Security Headers</h3>
+            <div id="securityHeaders">Not checked</div>
+        </section>
+
+        <section class="record">
+            <h2>External Threat Detection</h2>
+            <h3>VirusTotal</h3>
+            <p id="virusTotalStatus">Not checked</p>
+            <p id="virusTotalDetails"></p>
+
+            <h3>Google Safe Browsing</h3>
+            <p id="googleSafeStatus">Not checked</p>
+            <p id="googleSafeDetails"></p>
+        </section>
+
+        <section class="record">
+            <h2>Risk Analysis</h2>
+
+            <div class="risk-item">
+                <div class="risk-heading">
+                    <span>Technical Risk Score</span>
+                    <span id="technicalRiskText">Not checked</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill red" id="technicalRiskBar"></div>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-heading">
+                    <span>Phishing Risk</span>
+                    <span id="phishingRiskText">Not checked</span>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-heading">
+                    <span>Scam Reports</span>
+                    <span id="scamReports">No report source connected</span>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-heading">
+                    <span>Suspicious Activity</span>
+                    <span id="suspiciousActivity">Not checked</span>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-heading">
+                    <span>Security Protection</span>
+                    <span id="protectionText">Not checked</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill green" id="protectionBar"></div>
+                </div>
+            </div>
+
+            <h3>Risk Reasons</h3>
+            <div id="riskReasons">No risk data available.</div>
+        </section>
+
+        <div class="graph-grid">
+            <div class="graph-card">
+                <h2>Technical Trust vs Risk</h2>
+                <p>Based on backend technical risk score.</p>
+                <div class="donut" id="trustDonut">
+                    <div class="donut-center">
+                        <strong id="donutTrust">--</strong>
+                        <small>Technical Indicator</small>
+                    </div>
+                </div>
+                <div class="legend">
+                    <span>Trust: <span id="legendTrust">--</span></span>
+                    <span>Risk: <span id="legendRisk">--</span></span>
+                </div>
+            </div>
+
+            <div class="graph-card">
+                <h2>Security Analysis Graph</h2>
+                <p>HTTPS and security header checks.</p>
+                <div id="securityGraph">Verification data unavailable.</div>
+            </div>
+        </div>
+
+        <p id="reportMessage" aria-live="polite"></p>
+
+    </main>
+
+    <div style="text-align:center; margin:25px 0;">
+        <button class="discover-btn" id="discoverButton" onclick="openReport()">
+            Discover More
+        </button>
+    </div>
+
+    <footer>
+        <h3>AI Smart Search & Verification</h3>
+        <p>Search Smart. Verify Safe.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+    <script src="results.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Details</title>
+    <link rel=" stylesheet" href="details.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">FR | AI Smart Search</div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="results.html">Search</a>
+            <a href="verify.html">Verification</a>
+            <a href="assistant.html">AI Assistant</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <div class="icon" id="featureIcon">🔍</div>
+
+        <h1 id="featureTitle">Feature Details</h1>
+
+        <p id="featureDescription">
+            Explore our platform features.
+        </p>
+
+    </section>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Overview</h2>
+            <p id="overview"></p>
+        </section>
+
+        <section class="card">
+            <h2>How It Works</h2>
+            <p id="working"></p>
+        </section>
+
+        <section class="card">
+            <h2>Main Benefits</h2>
+            <ul id="benefits"></ul>
+        </section>
+
+        <section class="card">
+            <h2>Why Is It Important?</h2>
+            <p id="importance"></p>
+        </section>
+
+        <a href="about.html" class="back-btn">
+            ← Back to About
+        </a>
+
+    </main>
+
+    <footer>
+        <h3>AI Smart Search & Verification</h3>
+        <p>Search Smart. Verify Safe.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        const features = {
+
+            search: {
+                icon: "🔍",
+                title: "Smart Website Search",
+                description: "Explore websites through an intelligent search experience.",
+                overview: "Smart Website Search helps users search for websites by entering their names. The system aims to display relevant website results and useful information.",
+                working: "Users enter a website name in the search box. The system sends the search request to its backend and displays matching website results from the connected search service.",
+                benefits: [
+                    "Search websites by name.",
+                    "Explore relevant website results.",
+                    "Access website information.",
+                    "Save time during online research."
+                ],
+                importance: "Finding the correct website is an important first step before checking its information and security."
+            },
+
+            verification: {
+                icon: "🛡️",
+                title: "Website Verification",
+                description: "Examine website information and available verification evidence.",
+                overview: "Website Verification aims to help users examine a website's identity and available public information before trusting it.",
+                working: "Users enter the exact website URL. The backend can check available domain information, organization details and other verification evidence through suitable services.",
+                benefits: [
+                    "Review website identity information.",
+                    "Check available domain records.",
+                    "Explore organization information.",
+                    "Understand verification evidence."
+                ],
+                importance: "Website information can help users make more informed decisions. No single check can guarantee that a website is legitimate."
+            },
+
+            ai: {
+                icon: "🤖",
+                title: "AI Assistance",
+                description: "Understand website findings through AI-powered explanations.",
+                overview: "AI Assistance is designed to explain technical website findings in simple and understandable language.",
+                working: "The AI component can receive verified findings from the backend and generate an easy-to-understand explanation for users.",
+                benefits: [
+                    "Simple explanations of technical findings.",
+                    "Understand website warnings.",
+                    "Get guidance about available information.",
+                    "Improve understanding of online security."
+                ],
+                importance: "AI explanations can make technical information easier to understand, but they should be based on actual evidence."
+            },
+
+            reports: {
+                icon: "📊",
+                title: "Analysis Reports",
+                description: "Explore organized website analysis reports.",
+                overview: "Analysis Reports organize available website information and technical findings in one place.",
+                working: "After verification checks, the system can collect their results and display them in a structured report with relevant details and sources.",
+                benefits: [
+                    "Organized website information.",
+                    "Clear presentation of findings.",
+                    "Security and risk indicators.",
+                    "Printable reports."
+                ],
+                importance: "A structured report helps users review available evidence instead of relying on a single score."
+            },
+
+            security: {
+                icon: "🔐",
+                title: "Security Analysis",
+                description: "Review available technical website security indicators.",
+                overview: "Security Analysis focuses on technical indicators that can help users understand a website's security configuration.",
+                working: "The backend can examine HTTPS, SSL certificate information, security headers and other supported technical checks.",
+                benefits: [
+                    "Review HTTPS information.",
+                    "Examine SSL certificate details.",
+                    "Check supported security indicators.",
+                    "Understand technical warnings."
+                ],
+                importance: "Security checks provide useful information, but HTTPS alone does not prove that a website or organization is trustworthy."
+            },
+
+            risk: {
+                icon: "⚠️",
+                title: "Risk Awareness",
+                description: "Understand possible online risks and warning signs.",
+                overview: "Risk Awareness aims to help users understand possible website risks through available security and reputation evidence.",
+                working: "The system can examine available threat intelligence, phishing reports, suspicious indicators and other supported sources.",
+                benefits: [
+                    "Understand possible phishing warnings.",
+                    "Review available scam reports.",
+                    "Identify suspicious indicators.",
+                    "Learn safer browsing practices."
+                ],
+                importance: "Understanding warning signs helps users take care while browsing and avoid relying on unsupported trust claims."
+            }
+
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedFeature = params.get("feature");
+
+        const feature = features[selectedFeature];
+
+        if (feature) {
+
+            document.getElementById("featureIcon").textContent = feature.icon;
+            document.getElementById("featureTitle").textContent = feature.title;
+            document.getElementById("featureDescription").textContent = feature.description;
+            document.getElementById("overview").textContent = feature.overview;
+            document.getElementById("working").textContent = feature.working;
+            document.getElementById("importance").textContent = feature.importance;
+
+            const list = document.getElementById("benefits");
+
+            feature.benefits.forEach(function (item) {
+                const li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+        } else {
+
+            document.getElementById("featureTitle").textContent =
+                "Feature Not Found";
+
+            document.getElementById("featureDescription").textContent =
+                "Please return to the About page and select a feature.";
+
+            document.getElementById("overview").textContent =
+                "No feature was selected.";
+
+            document.getElementById("working").textContent =
+                "Please select a valid feature.";
+
+            document.getElementById("importance").textContent =
+                "Return to the About page to explore our features.";
+
+            document.getElementById("benefits").innerHTML =
+                "<li>No feature information available.</li>";
+        }
+
+    </script>
+
+</body>
+
+</html>

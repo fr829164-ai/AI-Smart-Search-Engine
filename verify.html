@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Verification Report - AI Smart Search</title>
+    <link rel="stylesheet" href="verify.css">
+
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <nav>
+
+            <h2>AI Smart Search</h2>
+
+            <div>
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="results.html">Search</a>
+                <a href="verify.html">Verification</a>
+                <a href="assistant.html">AI Assistant</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- HEADING -->
+
+        <div class="heading">
+
+            <h1>Detailed Verification Report</h1>
+
+            <p>
+                Detailed website evidence, technical findings
+                and AI-generated explanations.
+            </p>
+
+        </div>
+
+        <!-- WEBSITE INFORMATION -->
+
+        <section class="report-header">
+
+            <h2>Verified Website Information</h2>
+
+            <p>
+                <strong>Website Name:</strong>
+                <span id="websiteName">Not provided</span>
+            </p>
+
+            <p class="website-url" id="websiteURL">
+                No URL provided
+            </p>
+
+            <div class="report-meta">
+
+                <span>
+                    Report Date:
+                    <strong id="reportDate">--</strong>
+                </span>
+
+                <span>
+                    Report ID:
+                    <strong>DEMO-001</strong>
+                </span>
+
+                <span>
+                    Status:
+                    <strong id="reportStatus">Awaiting Checks</strong>
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- TECHNICAL FINDINGS -->
+        <section class="section">
+            <h2>2. Technical Findings</h2>
+
+            <div class="detail-row">
+                <span>Website Status</span>
+                <span id="websiteStatus">Awaiting check</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Domain</span>
+                <span id="domainName">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>HTTP Status</span>
+                <span id="httpStatus">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>HTTPS</span>
+                <span id="httpsStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>SSL Certificate</span>
+                <span id="sslStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Content Security Policy</span>
+                <span id="cspStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>X-Content-Type-Options</span>
+                <span id="contentTypeStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>HSTS Header</span>
+                <span id="hstsStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>X-Frame-Options</span>
+                <span id="frameStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>DNS Information</span>
+                <span id="dnsStatus">Not checked</span>
+            </div>
+        </section>
+
+        <!-- DOMAIN REGISTRATION -->
+        <section class="section">
+            <h2>Domain Registration Details (RDAP)</h2>
+
+            <div class="detail-row">
+                <span>Registered Domain</span>
+                <span id="rdapDomain">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Registrar</span>
+                <span id="registrar">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Registration Date</span>
+                <span id="registrationDate">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Domain Age</span>
+                <span id="domainAge">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Expiration Date</span>
+                <span id="expirationDate">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Last Updated</span>
+                <span id="lastUpdated">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Name Servers</span>
+                <span id="nameservers">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Domain Status</span>
+                <span id="domainStatus">Not available</span>
+            </div>
+
+            <p id="rdapMessage">Waiting for registration data...</p>
+        </section>
+
+        <!-- RISK ANALYSIS -->
+        <section class="section">
+            <h2>Risk Analysis</h2>
+
+            <div class="detail-row">
+                <span>Technical Risk Score</span>
+                <span id="riskScore">Not available</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Risk Level</span>
+                <span id="riskLevel">Not available</span>
+            </div>
+        </section>
+        <!-- SUSPICIOUS INDICATORS -->
+
+        <section class="section">
+
+            <h2>3. Suspicious Indicators</h2>
+
+            <p class="section-description">
+                These checks help identify possible threats.
+                Results are from VirusTotal and live redirect checks.
+            </p>
+
+            <div class="detail-row">
+                <span>Phishing Database</span>
+                <span id="phishingStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Malware Database</span>
+                <span id="malwareStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Suspicious Redirects</span>
+                <span id="redirectStatus">Not checked</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Threat Intelligence Records</span>
+                <span id="threatIntelStatus">Not checked</span>
+            </div>
+
+        </section>
+
+        <!-- SOURCES -->
+
+        <section class="section">
+
+            <h2>4. Evidence Sources</h2>
+
+            <p class="section-description">
+                Sources used for this verification.
+            </p>
+
+            <div class="evidence-card">
+
+                <h3>VirusTotal</h3>
+
+                <p id="virustotalMessage">
+                    A security service that analyzes URLs
+                    using multiple security vendors.
+                </p>
+
+                <a class="source-link" href="https://www.virustotal.com/" target="_blank" rel="noopener">
+                    Visit VirusTotal
+                </a>
+
+            </div>
+
+            <div class="evidence-card">
+
+                <h3>WHOIS / RDAP Lookup</h3>
+
+                <p>
+                    Used to inspect available domain registration
+                    information.
+                </p>
+
+                <a class="source-link" href="https://lookup.icann.org/" target="_blank" rel="noopener">
+                    Visit ICANN Lookup
+                </a>
+
+            </div>
+
+            <div class="evidence-card">
+
+                <h3>Website Reputation</h3>
+
+                <p id="reputationText">
+                    Reputation based on VirusTotal and technical checks.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- AI EXPLANATION -->
+
+        <section class="section">
+
+            <h2>5. AI Verification Explanation</h2>
+
+            <div class="ai-box">
+
+                <strong>AI Assistant Analysis</strong>
+
+                <p id="aiExplanation">
+                    No actual website evidence has been collected yet.
+                    Once technical checks and trusted source results
+                    are available, the AI system will explain the
+                    findings in simple language.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="section">
+
+            <h2>6. Safety Recommendations</h2>
+
+            <div class="recommendation">
+                1. Check the website address carefully before
+                entering personal information.
+            </div>
+
+            <div class="recommendation">
+                2. Confirm that the website belongs to the
+                organization it claims to represent.
+            </div>
+
+            <div class="recommendation">
+                3. Do not enter passwords or payment information
+                until the website has been properly checked.
+            </div>
+
+            <div class="recommendation">
+                4. Review available security warnings and
+                independent reputation information.
+            </div>
+
+        </section>
+
+        <!-- VERIFICATION HISTORY -->
+
+        <section class="section">
+
+            <h2>7. Verification History</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Website</th>
+                            <th>Verification</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                        <tr>
+                            <td id="historyDate">--</td>
+                            <td id="historyWebsite">--</td>
+                            <td>Initial report</td>
+                            <td id="historyStatus">Pending</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="button-area">
+
+            <button class="btn primary" onclick="window.print()">
+                Download / Print Report
+            </button>
+
+            <a href="results.html" class="btn secondary">
+                Back to Results
+            </a>
+
+            <a href="home.html" class="btn secondary">
+                New Search
+            </a>
+
+        </div>
+
+        <!-- DISCLAIMER -->
+
+        <div class="notice">
+
+            Important: This is a preliminary technical and threat intelligence check.
+            A clean result does not guarantee that a website is genuine.
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+        <h3>AI Smart Search...
+        </h3>
+        <p>Search Smart. Verify Safe.</p>
+        <p>© 2026 All Rights Reserved.</p>
+
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        let url =
+            params.get("url") ||
+            sessionStorage.getItem("selectedWebsite") ||
+            "";
+
+        const name =
+            params.get("name") ||
+            sessionStorage.getItem("selectedWebsiteName") ||
+            sessionStorage.getItem("searchedName") ||
+            "Unknown Website";
+
+        // Add https:// if the URL has no protocol
+        if (url && !/^https?:\/\//i.test(url)) {
+            url = "https://" + url;
+        }
+
+        // Display basic information
+        showValue("websiteName", name);
+        showValue("websiteURL", url || "No URL provided");
+
+        const today = new Date().toLocaleDateString();
+
+        showValue("reportDate", today);
+        showValue("historyDate", today);
+        showValue("historyWebsite", name);
+
+        // Helper function
+        function showValue(id, value) {
+            const element = document.getElementById(id);
+
+            if (!element) {
+                console.warn("HTML element not found:", id);
+                return;
+            }
+
+            if (Array.isArray(value)) {
+                value = value.length ? value.join(", ") : "Not available";
+            }
+
+            element.textContent =
+                value !== null && value !== undefined && value !== ""
+                    ? value
+                    : "Not available";
+        }
+
+        // Load verification data
+        async function loadVerification() {
+
+            if (!url) {
+                showValue("aiExplanation", "No website URL was provided.");
+                return;
+            }
+
+            showValue("aiExplanation", "Checking website, please wait...");
+
+            try {
+
+                console.log("Sending URL to backend:", url);
+
+                const response = await fetch(
+                    "http://127.0.0.1:8000/api/verify",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            url: url,
+                            user_email: "guest"
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                console.log("Backend response:", data);
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail || "Backend verification failed"
+                    );
+                }
+
+                // WEBSITE INFORMATION
+                showValue("websiteStatus", data.website_status);
+                showValue("reportStatus", data.website_status);
+                showValue("historyStatus", data.website_status);
+                showValue("domainName", data.domain);
+                showValue("httpStatus", data.http_status);
+
+                // HTTPS AND SSL
+                showValue(
+                    "httpsStatus",
+                    data.https_enabled ? "Enabled" : "Not Enabled"
+                );
+
+                showValue(
+                    "sslStatus",
+                    data.ssl_validated ? "Valid" : "Not Validated"
+                );
+
+                // SECURITY HEADERS
+                const headers = data.security_headers || {};
+
+                showValue(
+                    "cspStatus",
+                    headers["Content-Security-Policy"] === true
+                        ? "Present"
+                        : headers["Content-Security-Policy"] === false
+                            ? "Missing"
+                            : "Not checked"
+                );
+
+                showValue(
+                    "contentTypeStatus",
+                    headers["X-Content-Type-Options"] === true
+                        ? "Present"
+                        : headers["X-Content-Type-Options"] === false
+                            ? "Missing"
+                            : "Not checked"
+                );
+
+                showValue(
+                    "hstsStatus",
+                    headers["Strict-Transport-Security"] === true
+                        ? "Present"
+                        : headers["Strict-Transport-Security"] === false
+                            ? "Missing"
+                            : "Not checked"
+                );
+
+                showValue(
+                    "frameStatus",
+                    headers["X-Frame-Options"] === true
+                        ? "Present"
+                        : headers["X-Frame-Options"] === false
+                            ? "Missing"
+                            : "Not checked"
+                );
+
+                // DOMAIN REGISTRATION (RDAP)
+                const rdap = data.domain_registration || {};
+
+                if (rdap.available === true) {
+
+                    showValue("rdapDomain", rdap.domain);
+                    showValue("registrar", rdap.registrar);
+                    showValue("registrationDate", rdap.registration_date);
+                    showValue("domainAge", rdap.domain_age);
+                    showValue("expirationDate", rdap.expiration_date);
+                    showValue("lastUpdated", rdap.last_updated);
+                    showValue("nameservers", rdap.nameservers);
+                    showValue("domainStatus", rdap.domain_status);
+
+                    showValue(
+                        "rdapMessage",
+                        "Domain registration information retrieved from RDAP."
+                    );
+
+                } else {
+
+                    showValue("rdapDomain", "Not available");
+                    showValue("registrar", "Not available");
+                    showValue("registrationDate", "Not available");
+                    showValue("domainAge", "Not available");
+                    showValue("expirationDate", "Not available");
+                    showValue("lastUpdated", "Not available");
+                    showValue("nameservers", "Not available");
+                    showValue("domainStatus", "Not available");
+
+                    showValue(
+                        "rdapMessage",
+                        rdap.message || "RDAP registration data is not available."
+                    );
+                }
+
+                // RISK INFORMATION
+                showValue(
+                    "riskScore",
+                    data.risk_score !== undefined
+                        ? data.risk_score + " / 100"
+                        : "Not available"
+                );
+
+                showValue("riskLevel", data.risk_level);
+
+                // SUSPICIOUS INDICATORS - FROM BACKEND
+                showValue("phishingStatus", data.phishing_detection);
+                showValue("malwareStatus", data.malware_detection);
+                showValue("redirectStatus", data.suspicious_redirects);
+                showValue("threatIntelStatus", data.threat_intelligence);
+
+                // EVIDENCE SOURCES
+                showValue("reputationText", data.website_reputation);
+                if (data.virustotal) {
+                    showValue("virustotalMessage", data.virustotal.message || "VirusTotal analysis retrieved.");
+                }
+
+                // AI EXPLANATION
+                showValue(
+                    "aiExplanation",
+                    `Domain: ${data.domain || "Not available"}.
+Website Status: ${data.website_status || "Not available"}.
+Technical Risk Score: ${data.risk_score ?? "Not available"}.
+Risk Level: ${data.risk_level || "Not available"}.
+HTTPS: ${data.https_enabled ? "Enabled" : "Not enabled"}.
+Registrar: ${rdap.registrar || "Not available"}.
+Domain Age: ${rdap.domain_age || "Not available"}.
+Phishing: ${data.phishing_detection || "Not available"}.
+Malware: ${data.malware_detection || "Not available"}.
+Redirects: ${data.suspicious_redirects || "Not available"}.
+Threat Intelligence: ${data.threat_intelligence || "Not available"}.`
+                );
+
+                console.log("RDAP information:", rdap);
+
+            } catch (error) {
+
+                console.error("Verification error:", error);
+
+                showValue(
+                    "aiExplanation",
+                    "Verification error: " + error.message
+                );
+            }
+        }
+
+        loadVerification();
+    </script>
+
+</body>
+
+</html>

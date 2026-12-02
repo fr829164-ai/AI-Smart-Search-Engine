@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Search</title>
+    <link rel="stylesheet" href="hme.css">
+
+    <style>
+        /* HOME SEARCH RESULTS */
+
+        #homeResults {
+            display: none;
+            padding: 40px 8%;
+            background: #f5f8fc;
+        }
+
+        .results-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .results-heading h2 {
+            color: #172554;
+        }
+
+        .home-result-card {
+            background: white;
+            padding: 22px;
+            margin: 20px auto;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            max-width: 900px;
+        }
+
+        .home-result-card h3 {
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .home-result-card p {
+            margin: 9px 0;
+            color: #444;
+            overflow-wrap: anywhere;
+        }
+
+        .score-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .score-box {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            text-align: center;
+            background: #eef4ff;
+            border-radius: 10px;
+        }
+
+        .score-box h3 {
+            margin: 5px 0;
+            color: #1d4ed8;
+        }
+
+        .result-details {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+        }
+
+        .result-details p {
+            line-height: 1.6;
+        }
+
+        .home-result-card a {
+            color: #2563eb;
+            overflow-wrap: anywhere;
+        }
+
+        .loading-message {
+            text-align: center;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .home-discover {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 22px;
+            background: #2563eb;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .home-discover:hover {
+            background: #1d4ed8;
+        }
+
+        #homeResults {
+            scroll-margin-top: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="logo">
+            AI Smart <span>Search</span>
+        </div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="results.html">Search</a>
+            <a href="verify.html">Verification</a>
+            <a href="assistant.html">AI Assistant</a>
+        </nav>
+
+        <a href="login.html" class="login">Login</a>
+        <a href="Sigup.html" class="login">Create Account</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>
+            Discover Websites With
+            <span>Artificial Intelligence</span>
+        </h1>
+
+        <p>
+            Search any website by name and discover
+            its authenticity and reputation.
+            <br>
+            Make smarter and safer online decisions.
+        </p>
+
+        <div class="search-area">
+
+            <input type="text" id="searchInput" placeholder="Enter website name (e.g. Amazon, Daraz...)">
+
+            <button onclick="searchWebsite()">
+                Search
+            </button>
+
+        </div>
+
+        <p id="searchMessage"></p>
+
+    </section>
+
+
+    <!-- HOME PAGE SEARCH OUTPUT -->
+
+    <section id="homeResults" style="display: none; padding: 30px;">
+
+        <div class="results-heading">
+            <h2>Website Search Results</h2>
+            <p id="homeSearchStatus"></p>
+            <div id="homeWebsiteResults"></div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="services">
+
+        <h2>Our Main Services</h2>
+
+        <p class="subtitle">
+            Explore our AI-powered website analysis services.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+
+                <div class="icon">🔍</div>
+
+                <h3>AI Smart Search Engine</h3>
+
+                <p>
+                    Search websites by name and explore
+                    available information, authenticity
+                    indicators and online reputation.
+                </p>
+
+                <a href="results.html">Explore Search</a>
+
+            </div>
+
+            <div class="service-card">
+
+                <div class="icon">🛡️</div>
+
+                <h3>Website Verification</h3>
+
+                <p>
+                    Verify a specific website URL and
+                    analyze its security, trust indicators
+                    and potential risks.
+                </p>
+
+                <a href="results.html">Verify Website</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section>
+
+        <center>
+
+            <h2>Explore Popular Categories</h2>
+
+            <div class="categories">
+
+                <div class="card">
+                    <img src="education.png">
+                    <p>Education</p>
+                </div>
+
+                <div class="card">
+                    <img src="technology.png">
+                    <p>Technology</p>
+                </div>
+
+                <div class="card">
+                    <img src="news.png">
+                    <p>News</p>
+                </div>
+
+            </div>
+
+        </center>
+
+    </section>
+
+
+    <section>
+
+        <center>
+
+            <div class="categories">
+
+                <div class="card">
+                    <img src="research.png">
+                    <p>Research</p>
+                </div>
+
+                <div class="card">
+                    <img src="internet.png">
+                    <p>Internet</p>
+                </div>
+
+            </div>
+
+        </center>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2>Why Choose Our Platform?</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="icon">🤖</div>
+                <h3>AI Powered</h3>
+                <p>Intelligent website analysis and explanations.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🔒</div>
+                <h3>Website Safety</h3>
+                <p>Analyze website security and risk indicators.</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">⚡</div>
+                <h3>Smart Search</h3>
+                <p>Discover relevant website information quickly.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>AI Smart Search & Verification</h3>
+        <p>Search Smart. Verify Safe.</p>
+        <p>© 2026 All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+
+
+        // ==================================
+        // HOME PAGE SEARCH FUNCTION
+        // ==================================
+
+        async function searchWebsite() {
+
+            const input = document.getElementById("searchInput");
+            const message = document.getElementById("searchMessage");
+
+            const section = document.getElementById("homeResults");
+            const status = document.getElementById("homeSearchStatus");
+            const container = document.getElementById("homeWebsiteResults");
+
+            const websiteName = input.value.trim();
+
+            // Check HTML elements
+
+            if (!input || !message || !section || !status || !container) {
+                console.error("HTML element ID not found!");
+                return;
+            }
+
+            // Check empty input
+
+            if (websiteName === "") {
+
+                message.innerText = "Please enter a website name.";
+
+                section.style.display = "none";
+
+                return;
+            }
+
+            // Show loading
+
+            message.innerText = "Searching websites...";
+
+            section.style.display = "block";
+
+            status.innerText = "Fetching search results...";
+
+            container.innerHTML = "";
+
+            try {
+
+                // Call Backend API
+
+                const response = await fetch(
+                    `${API_BASE}/api/search?q=${encodeURIComponent(websiteName)}`
+                );
+
+                // Convert response into JSON
+
+                const data = await response.json();
+
+                console.log("API RESPONSE:", data);
+
+                // Check response
+
+                if (!response.ok) {
+
+                    throw new Error(data.detail || "Backend search failed");
+
+                }
+
+                // Check results array
+
+                if (!Array.isArray(data.results)) {
+
+                    throw new Error("Search results are missing in API response.");
+
+                }
+
+                // Save search history data
+
+                sessionStorage.setItem(
+                    "searchResults",
+                    JSON.stringify(data)
+                );
+
+                sessionStorage.setItem(
+                    "searchedName",
+                    websiteName
+                );
+
+                // Display results on Home Page
+
+                loadSearchResults(data);
+
+                message.innerText = "Search completed successfully!";
+
+                // Scroll to results
+
+                section.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+            catch (error) {
+
+                console.error("SEARCH ERROR:", error);
+
+                message.innerText = "Search failed: " + error.message;
+
+                status.innerText = "Unable to load search results.";
+
+                container.innerHTML = "";
+
+            }
+
+        }
+
+
+        // ==================================
+        // RESULTS PAGE FUNCTION
+        // ADAPTED FOR HOME PAGE
+        // ==================================
+
+        function loadSearchResults(data) {
+
+            const status = document.getElementById("homeSearchStatus");
+
+            const container = document.getElementById("homeWebsiteResults");
+
+            // Clear previous results
+
+            container.innerHTML = "";
+
+            // Check API data
+
+            if (!data || !Array.isArray(data.results)) {
+
+                status.innerText = "Invalid search data.";
+
+                return;
+            }
+
+            if (data.results.length === 0) {
+
+                status.innerText = "No websites found.";
+
+                return;
+            }
+
+            // Show total results
+
+            status.innerText =
+                `${data.total_results || data.results.length} websites found.`;
+
+            // Create website cards
+
+            data.results.forEach(function (site, index) {
+
+                const card = document.createElement("div");
+
+                card.className = "home-result-card";
+
+                // Website title
+
+                const heading = document.createElement("h3");
+
+                heading.textContent = site.title || `Website ${index + 1}`;
+
+                // Website description
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    site.description || "No description available.";
+
+                // Website URL
+
+                const link = document.createElement("a");
+
+                link.href = site.url;
+
+                link.textContent = site.url || "URL not available";
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                // Add elements to card
+
+                card.appendChild(heading);
+
+                card.appendChild(description);
+
+                card.appendChild(link);
+
+                // Display card
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        // ==================================
+        // ENTER KEY SEARCH
+        // ==================================
+
+        document.getElementById("searchInput")
+            .addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+
+                    searchWebsite();
+
+                }
+
+            });
+    </script>
+
+</body>
+
+</html>

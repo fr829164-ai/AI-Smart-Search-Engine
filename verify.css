@@ -1,0 +1,291 @@
+. {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #17243b;
+}
+
+/* NAVBAR */
+
+nav {
+    background: #101d35;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #20c6d5;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #68758a;
+}
+
+/* REPORT HEADER */
+
+.report-header {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.report-header h2 {
+    margin-bottom: 15px;
+}
+
+.website-url {
+    color: #078ca6;
+    overflow-wrap: anywhere;
+    margin-top: 8px;
+}
+
+.report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    color: #68758a;
+    font-size: 13px;
+}
+
+/* SECTION */
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.section-description {
+    color: #68758a;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+/* DETAILS */
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span:last-child {
+    color: #68758a;
+    text-align: right;
+}
+
+/* EVIDENCE */
+
+.evidence-card {
+    border: 1px solid #e5eaf1;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 15px;
+}
+
+.evidence-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.evidence-card p {
+    color: #68758a;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.evidence-status {
+    display: inline-block;
+    background: #fff3d6;
+    color: #8b6200;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* SOURCE LINKS */
+
+.source-link {
+    color: #078ca6;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.source-link:hover {
+    text-decoration: underline;
+}
+
+/* AI EXPLANATION */
+
+.ai-box {
+    background: #edfaff;
+    border-left: 5px solid #20b8c9;
+    padding: 20px;
+    border-radius: 7px;
+    line-height: 1.7;
+}
+
+.ai-box p {
+    color: #42516a;
+    margin-top: 10px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommendation {
+    padding: 14px;
+    background: #f5f8fc;
+    border-radius: 7px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* HISTORY TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf4;
+    font-size: 14px;
+}
+
+th {
+    background: #f2f6fa;
+}
+
+/* BUTTONS */
+
+.button-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #20c6d5;
+    color: #102039;
+}
+
+.secondary {
+    background: #101d35;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* NOTICE */
+
+.notice {
+    background: #fff3d6;
+    color: #795b16;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101d35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .container {
+        width: 92%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .detail-row {
+        font-size: 13px;
+    }
+
+}

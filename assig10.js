@@ -1,0 +1,8 @@
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+menuBtn.addEventListener("click", function () {
+    const isOpen = nav.classList.toggle("open");
+    const questions = document.querySelectorAll(".faq-q"); questions.forEach(function (question) {          // do this for every question  question.addEventListener("click", function () {    const answer = question.nextElementSibling;   // the paragraph right after the button    answer.classList.toggle("hidden");    const isOpen = !answer.classList.contains("hidden");    question.setAttribute("aria-expanded", isOpen);  }); });
+        const testimonials = [{ text: "The best cake at our family party.", author: "Sara" }, { text: "Always fresh and always on time.", author: "Hina" }, { text: "My kids love the brownies.", author: "Amna" }]; let index = 0; function showTestimonial() {
+            document.getElementById("quote").textContent = testimonials[index].text; document.getElementById("author").textContent = testimonials[index].author;
+        } document.getElementById("next").addEventListener("click", function () { index = (index + 1) % testimonials.length;                 // wraps to 0 after the last  showTestimonial(); }); document.getElementById("prev").addEventListener("click", function () {  index = (index - 1 + testimonials.length) % testimonials.length;   // wraps to the last  showTestimonial(); }); showTestimonial();     // show the first one when the page loads

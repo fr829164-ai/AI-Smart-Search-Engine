@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel=" stylesheet" href="assistent.css">
+
+</head>
+
+<body>
+    <header>
+
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="results.html">Search</a>
+            <a href="verify.html">Verification</a>
+            <a href="assistant.html">AI Assistant</a>
+
+    </header>
+
+
+    <header class="logo">FR | AI Smart Search Assistant</header>
+
+    <div class="container">
+        <div class="chat-box">
+
+            <h2>AI Assistant</h2>
+            <p>Ask anything. I'm here to help!</p>
+
+            <div id="messages">
+                <div class="message bot">
+                    Hello! Welcome to AI Smart Search.
+                    How can I help you today?
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Type your message..." maxlength="1000">
+                <button id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+
+            <div class="status" id="status">
+                AI Assistant is ready.
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/api/chat";
+
+        let conversation = [];
+
+        async function sendMessage() {
+
+            const input = document.getElementById("userInput");
+            const button = document.getElementById("sendBtn");
+            const status = document.getElementById("status");
+
+            const message = input.value.trim();
+
+            if (!message) {
+                status.textContent = "Please enter a message.";
+                return;
+            }
+
+            conversation.push({
+                role: "user",
+                content: message
+            });
+
+            addMessage(message, "user");
+
+            input.value = "";
+            button.disabled = true;
+            status.textContent = "AI is thinking...";
+
+            try {
+
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        messages: conversation
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Backend request failed.");
+                }
+
+                const reply = data.reply || "No response received.";
+
+                conversation.push({
+                    role: "assistant",
+                    content: reply
+                });
+
+                addMessage(reply, "bot");
+                status.textContent = "AI Assistant is ready.";
+
+            } catch (error) {
+
+                addMessage(
+                    "Unable to connect to AI. Please check that the backend is running.",
+                    "bot"
+                );
+
+                status.textContent = error.message;
+
+            } finally {
+
+                button.disabled = false;
+                input.focus();
+
+            }
+        }
+
+        function addMessage(text, type) {
+
+            const messages = document.getElementById("messages");
+
+            const div = document.createElement("div");
+            div.className = "message " + type;
+
+            div.textContent = text;
+
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+        document.getElementById("userInput")
+            .addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+
+            });
+
+    </script>
+
+    <footer>
+        <h3>AI Smart Search & Verification</h3>
+        <p>Search Smart. Verify Safe.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>
